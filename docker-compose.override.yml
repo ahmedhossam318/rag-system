@@ -1,0 +1,17 @@
+# Dev overrides — automatically merged by Docker Compose when running locally.
+# Adds hot-reload volume, remote debug port, and verbose logging.
+version: '3.9'
+
+services:
+  rag-api:
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+    ports:
+      - "5005:5005"   # Remote debug port (attach from IntelliJ / VS Code)
+    volumes:
+      - ./rag-api/target:/app/target   # Mount compiled classes for spring-boot-devtools
+
+  qdrant:
+    environment:
+      QDRANT__LOG_LEVEL: DEBUG

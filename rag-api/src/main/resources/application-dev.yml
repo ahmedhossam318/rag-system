@@ -1,0 +1,10 @@
+# Dev-only overrides — loaded when SPRING_PROFILES_ACTIVE=dev
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+logging:
+  level:
+    com.rag.system: DEBUG
+    dev.langchain4j: DEBUG
